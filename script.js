@@ -8,6 +8,9 @@ const CONFIG = {
   // Fixe : ce n'est PAS demandé au destinataire, seulement modifiable ici.
   senderName: "Provin",
 
+  // Adresse email où les réponses complétées doivent arriver.
+  recipientEmail: "provingarneth@gmail.com",
+
   // Texte affiché sous le titre, sur l'écran d'accueil (après la saisie du prénom).
   introText:
     "Quelques questions, écrites pour toi, une par une. Prends le temps qu'il te faut — il n'y a rien à réussir ici, juste à répondre avec sincérité.",
@@ -100,6 +103,8 @@ const el = {
   finalSender: document.getElementById("final-sender"),
   btnRestart: document.getElementById("btn-restart"),
   btnShare: document.getElementById("btn-share"),
+  btnSendEmail: document.getElementById("btn-send-email"),
+  btnCopyAnswers: document.getElementById("btn-copy-answers"),
   finalParticles: document.getElementById("final-particles"),
 };
 
@@ -256,6 +261,52 @@ function spawnParticles() {
 }
 
 /* =====================================================================
+   ENVOI DES RÉPONSES PAR EMAIL
+   Aucune donnée ne transite par un serveur : on ouvre simplement
+   l'application mail de la personne, avec le message déjà rédigé.
+   C'est elle qui décide, en dernier lieu, d'appuyer sur "Envoyer".
+===================================================================== */
+function buildAnswersEmailBody() {
+  const recipient = state.recipientName || "Quelqu'un";
+  const lines = [`Réponses de ${recipient}, pour ${CONFIG.senderName} :`, ""];
+  QUESTIONS.forEach((question, i) => {
+    lines.push(`${i + 1}. ${question}`);
+    lines.push(state.answers[i] || "(pas de réponse)");
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function sendAnswersByEmail() {
+  const recipient = state.recipientName || "Quelqu'un";
+  const subject = `Mes réponses — ${recipient} pour ${CONFIG.senderName}`;
+  const body = buildAnswersEmailBody();
+  const mailtoUrl =
+    `mailto:${encodeURIComponent(CONFIG.recipientEmail)}` +
+    `?subject=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoUrl;
+}
+
+// Roue de secours : si l'appli mail ne s'ouvre pas (fréquent dans les
+// navigateurs intégrés d'Instagram, Messenger, TikTok...), la personne
+// peut copier ses réponses et les envoyer par un autre moyen.
+async function copyAnswersToClipboard() {
+  const text =
+    `Pour : ${CONFIG.recipientEmail}\n\n` + buildAnswersEmailBody();
+  const original = el.btnCopyAnswers.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    el.btnCopyAnswers.textContent = "Copié ✓ — colle-le dans un message";
+  } catch (err) {
+    window.prompt("Copie ce texte et envoie-le manuellement :", text);
+  }
+  window.setTimeout(() => {
+    el.btnCopyAnswers.textContent = original;
+  }, 2600);
+}
+
+/* =====================================================================
    SHARE
 ===================================================================== */
 async function shareLink() {
@@ -298,6 +349,8 @@ el.btnNext.addEventListener("click", goNext);
 el.btnBack.addEventListener("click", goBack);
 el.btnRestart.addEventListener("click", restartQuiz);
 el.btnShare.addEventListener("click", shareLink);
+el.btnSendEmail.addEventListener("click", sendAnswersByEmail);
+el.btnCopyAnswers.addEventListener("click", copyAnswersToClipboard);
 
 el.qAnswer.addEventListener("input", hideHint);
 

@@ -121,11 +121,22 @@
     <p class="final__signature">— <span id="final-sender">quelqu'un qui pense à toi</span></p>
 
     <div class="final__actions">
-      <button class="btn btn--ghost" id="btn-restart">Recommencer</button>
-      <button class="btn btn--primary" id="btn-share">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11 5.5a1.75 1.75 0 1 0-1.66-2.36L5.9 5.02a1.75 1.75 0 1 0 0 1.96l3.44 1.88a1.75 1.75 0 1 0 .48-.87L6.38 6.1a1.76 1.76 0 0 0 0-.2l3.44-1.88c.31.29.72.48 1.18.48Z" stroke="currentColor" stroke-width="1.1"/></svg>
-        <span>Partager</span>
+      <button class="btn btn--primary btn--wide" id="btn-send-email">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4.5h12v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="m2.3 4.7 5.2 4a1 1 0 0 0 1 0l5.2-4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Envoyer mes réponses</span>
       </button>
+      <p class="final__note">
+        S'ouvre dans ton appli mail — il ne te reste qu'à appuyer sur envoyer.
+        <br>
+        <button class="link-btn" id="btn-copy-answers" type="button">Ça ne s'ouvre pas ? Copier le texte à la place</button>
+      </p>
+      <div class="final__actions-row">
+        <button class="btn btn--ghost" id="btn-restart">Recommencer</button>
+        <button class="btn btn--ghost" id="btn-share">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11 5.5a1.75 1.75 0 1 0-1.66-2.36L5.9 5.02a1.75 1.75 0 1 0 0 1.96l3.44 1.88a1.75 1.75 0 1 0 .48-.87L6.38 6.1a1.76 1.76 0 0 0 0-.2l3.44-1.88c.31.29.72.48 1.18.48Z" stroke="currentColor" stroke-width="1.1"/></svg>
+          <span>Partager le lien</span>
+        </button>
+      </div>
     </div>
   </section>
 
