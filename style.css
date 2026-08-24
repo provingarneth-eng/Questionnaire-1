@@ -141,6 +141,12 @@ textarea{ font-family: inherit; }
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* Titre plus long ("Comment t'appelles-tu ?") : formule dédiée,
+   testée sur plusieurs largeurs d'écran pour ne jamais dépasser 2 lignes. */
+.intro__title--long{
+  font-size: clamp(1.5rem, 6.2vw, 2.4rem);
+  line-height: 1.25;
+}
 .intro__title span{
   font-style: italic;
   color: var(--bordeaux-2);
